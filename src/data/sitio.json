@@ -1,0 +1,84 @@
+{
+  "negocio": {
+    "nombre": "Huellitas",
+    "nombreResaltado": "Spa",
+    "ciudad": "Cartavio",
+    "etiqueta": "Veterinaria · Spa · Tienda en Cartavio",
+    "whatsapp": "51987654321",
+    "mensajeWhatsapp": "Hola Huellitas Spa, quiero reservar una cita.",
+    "telefonoVisible": "987 654 321",
+    "direccion": "Av. Los Cañaverales 245, Cartavio",
+    "horario": "Lun a sáb 9:00–19:00 · Dom 9:00–13:00",
+    "mapa": "https://www.google.com/maps/search/?api=1&query=Cartavio+La+Libertad",
+    "redes": {
+      "facebook": "https://facebook.com/",
+      "instagram": "https://instagram.com/",
+      "tiktok": "https://tiktok.com/"
+    },
+    "aviso": "Negocio y datos ficticios · Proyecto académico"
+  },
+  "portada": {
+    "titulo": "Cuidamos a tu engreído como",
+    "tituloResaltado": "se merece",
+    "subtitulo": "Salud, baño, corte y todo lo que necesita, en un solo lugar y con mucho cariño."
+  },
+  "cinta": ["Consultas", "Vacunas", "Baño", "Corte de pelo", "Alimentos", "Accesorios"],
+  "servicios": [
+    {
+      "nombre": "Veterinaria",
+      "tema": "turquesa",
+      "icono": "cruz",
+      "tipo": "precios",
+      "items": [
+        { "nombre": "Consulta general", "precio": "S/ 40" },
+        { "nombre": "Vacunas y desparasitación", "precio": "S/ 55" },
+        { "nombre": "Control de cachorros", "precio": "S/ 35" }
+      ]
+    },
+    {
+      "nombre": "Baño y peluquería",
+      "tema": "naranja",
+      "icono": "tijera",
+      "tipo": "precios",
+      "items": [
+        { "nombre": "Baño completo", "precio": "S/ 35" },
+        { "nombre": "Corte de pelo por raza", "precio": "S/ 50" },
+        { "nombre": "Uñas y limpieza de oídos", "precio": "S/ 15" }
+      ]
+    },
+    {
+      "nombre": "Tienda",
+      "tema": "amarillo",
+      "icono": "bolsa",
+      "tipo": "categorias",
+      "items": [
+        { "nombre": "Alimentos", "precio": "Perros y gatos" },
+        { "nombre": "Accesorios", "precio": "Collares, camas" },
+        { "nombre": "Higiene", "precio": "Champús, arena" },
+        { "nombre": "Juguetes", "precio": "Todas las edades" }
+      ],
+      "nota": "Pregunta por stock y precios por WhatsApp."
+    }
+  ],
+  "ventajas": [
+    { "titulo": "Trato con cariño", "texto": "Cada mascota se atiende con paciencia y sin apuros.", "tema": "naranja", "icono": "corazon" },
+    { "titulo": "Todo en un solo lugar", "texto": "Consulta, baño y compras en la misma visita.", "tema": "turquesa", "icono": "escudo" },
+    { "titulo": "Cerca de ti", "texto": "En Cartavio, para que no tengas que viajar.", "tema": "rosa", "icono": "ubicacion" }
+  ],
+  "galeria": [
+    { "titulo": "Foto antes y después", "imagen": "" },
+    { "titulo": "Foto mascota", "imagen": "" },
+    { "titulo": "Foto local", "imagen": "" }
+  ],
+  "promocion": {
+    "activa": true,
+    "etiqueta": "Promoción del mes",
+    "titulo": "2x1 en baños los martes y miércoles",
+    "condiciones": "Válido para perros pequeños, del 1 al 31 de enero de 2027. Reserva previa por WhatsApp.",
+    "boton": "La quiero"
+  },
+  "cierre": {
+    "titulo": "¿Listo para engreírlo?",
+    "texto": "Escríbenos y separa tu cita en minutos."
+  }
+}

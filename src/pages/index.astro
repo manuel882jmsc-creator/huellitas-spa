@@ -1,0 +1,194 @@
+---
+import '../styles/global.css';
+import Icono from '../components/Icono.astro';
+import sitio from '../data/sitio.json';
+
+const { negocio, portada, cinta, servicios, ventajas, galeria, promocion, cierre } = sitio;
+const wa = `https://wa.me/${negocio.whatsapp}?text=${encodeURIComponent(negocio.mensajeWhatsapp)}`;
+const nombreCompleto = `${negocio.nombre} ${negocio.nombreResaltado}`;
+const descripcion = `${nombreCompleto}: ${negocio.etiqueta}. ${portada.subtitulo}`;
+const cintaDoble = [...cinta, ...cinta, ...cinta, ...cinta];
+const temasGaleria = ['t-naranja', 't-turquesa', 't-amarillo'];
+const huella = (color: string) => `<g fill="${color}"><ellipse cx="20" cy="26" rx="8" ry="7"/><circle cx="10" cy="16" r="4"/><circle cx="17" cy="9" r="4"/><circle cx="25" cy="9" r="4"/><circle cx="31" cy="16" r="4"/></g>`;
+---
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{nombreCompleto} – {negocio.ciudad}</title>
+  <meta name="description" content={descripcion} />
+  <meta property="og:title" content={nombreCompleto} />
+  <meta property="og:description" content={descripcion} />
+  <meta name="theme-color" content="#FFF8EE" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <a href="#inicio" class="logo">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#FF7A3D"/><ellipse cx="20" cy="25" rx="7" ry="6" fill="#FFF8EE"/><circle cx="12" cy="17" r="3" fill="#FFF8EE"/><circle cx="17" cy="12" r="3" fill="#FFF8EE"/><circle cx="23" cy="12" r="3" fill="#FFF8EE"/><circle cx="28" cy="17" r="3" fill="#FFF8EE"/></svg>
+        <span>{negocio.nombre} <span>{negocio.nombreResaltado}</span></span>
+      </a>
+      <button class="boton-menu" id="boton-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <Icono nombre="menu" />
+      </button>
+      <nav class="nav" id="menu" aria-label="Principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        {promocion.activa && <a href="#promo">Promociones</a>}
+        <a href="#ubicacion">Ubicación</a>
+        <a class="btn btn-wa latir" href={wa} target="_blank" rel="noopener">Reservar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="contenedor portada">
+      <div class="portada-texto entrada">
+        <span class="chip">{negocio.etiqueta}</span>
+        <h1>{portada.titulo} <em>{portada.tituloResaltado}</em></h1>
+        <p>{portada.subtitulo}</p>
+        <div class="acciones">
+          <a class="btn btn-wa latir" href={wa} target="_blank" rel="noopener"><Icono nombre="whatsapp" color="#10301C" /> Reservar por WhatsApp</a>
+          <a class="btn btn-borde" href="#servicios">Ver servicios</a>
+        </div>
+      </div>
+      <div class="portada-arte">
+        <div class="mancha" aria-hidden="true"></div>
+        <svg class="huella flotar" style="left:8%;top:6%" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" set:html={huella('#FF7A3D')} />
+        <svg class="huella flotar" style="right:6%;top:22%;animation-delay:-1.4s" width="32" height="32" viewBox="0 0 40 40" aria-hidden="true" set:html={huella('#E8508A')} />
+        <svg class="huella flotar" style="left:4%;bottom:8%;animation-delay:-2.6s" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" set:html={huella('#0E7C76')} />
+        <svg class="perrito rebotar" viewBox="0 0 200 200" role="img" aria-label="Ilustración de un perrito feliz">
+          <path class="cola" d="M150 140 q30 -10 34 -44" stroke="#C9894B" stroke-width="12" stroke-linecap="round" fill="none"/>
+          <ellipse cx="110" cy="160" rx="52" ry="30" fill="#E3A866"/>
+          <ellipse cx="62" cy="62" rx="18" ry="34" fill="#8A5A2B" transform="rotate(-20 62 62)"/>
+          <ellipse cx="138" cy="62" rx="18" ry="34" fill="#8A5A2B" transform="rotate(20 138 62)"/>
+          <circle cx="100" cy="92" r="52" fill="#E3A866"/>
+          <ellipse cx="100" cy="112" rx="30" ry="22" fill="#FFF1DC"/>
+          <circle cx="80" cy="84" r="7" fill="#2B2148"/><circle cx="120" cy="84" r="7" fill="#2B2148"/>
+          <circle cx="82" cy="82" r="2.2" fill="#fff"/><circle cx="122" cy="82" r="2.2" fill="#fff"/>
+          <ellipse cx="100" cy="103" rx="10" ry="7" fill="#2B2148"/>
+          <path d="M90 116 q10 8 20 0" stroke="#2B2148" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M96 120 q4 14 8 0" fill="#E8508A"/>
+          <path d="M60 140 q40 18 80 0" stroke="#0E7C76" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <circle cx="100" cy="152" r="7" fill="#FFC93C"/>
+        </svg>
+      </div>
+    </section>
+
+    <div class="cinta" aria-hidden="true">
+      <div class="cinta-pista">
+        {cintaDoble.map((t) => <><span>{t}</span><b>✦</b></>)}
+      </div>
+    </div>
+    <p class="visually-hidden">Servicios: {cinta.join(', ')}.</p>
+
+    <section id="servicios" class="contenedor seccion">
+      <h2 class="revelar">Nuestros servicios</h2>
+      <p class="bajada revelar">Todo lo que tu mascota necesita, en una sola visita.</p>
+      <div class="rejilla">
+        {servicios.map((s) => (
+          <article class={`tarjeta revelar t-${s.tema}`}>
+            <div class="icono-caja"><Icono nombre={s.icono} tam={30} color={s.tema === 'amarillo' ? '#FFC93C' : '#fff'} /></div>
+            <h3>{s.nombre}</h3>
+            {s.tipo === 'categorias' ? (
+              <ul class="categorias">
+                {s.items.map((i) => <li>{i.nombre}<small>{i.precio}</small></li>)}
+              </ul>
+            ) : (
+              <ul class="lista">
+                {s.items.map((i) => <li><span>{i.nombre}</span><strong>{i.precio}</strong></li>)}
+              </ul>
+            )}
+            {s.nota && <p class="nota">{s.nota}</p>}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="contenedor seccion">
+      <h2 class="revelar" style="margin-bottom:28px">¿Por qué {negocio.nombre}?</h2>
+      <div class="rejilla">
+        {ventajas.map((v, n) => (
+          <article class={`ventaja revelar t-${v.tema}`}>
+            <div class="circulo rebotar" style={`animation-delay:-${n * 0.8}s`}><Icono nombre={v.icono} tam={28} /></div>
+            <h3>{v.titulo}</h3>
+            <p>{v.texto}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="galeria" class="contenedor seccion">
+      <h2 class="revelar">Galería</h2>
+      <p class="bajada revelar">Nuestros clientes más engreídos.</p>
+      <div class="rejilla">
+        {galeria.map((g, n) => (
+          <figure class={`foto revelar ${temasGaleria[n % 3]}`} style="margin:0">
+            {g.imagen ? <img src={g.imagen} alt={g.titulo} loading="lazy" /> : <figcaption>{g.titulo}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="contenedor seccion rejilla" style="grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))">
+      {promocion.activa && (
+        <div id="promo" class="promo revelar">
+          <div class="mancha" aria-hidden="true"></div>
+          <div>
+            <span class="chip">{promocion.etiqueta}</span>
+            <h3>{promocion.titulo}</h3>
+            <p>{promocion.condiciones}</p>
+            <a class="btn" href={wa} target="_blank" rel="noopener">{promocion.boton}</a>
+          </div>
+        </div>
+      )}
+      <div id="ubicacion" class="ubicacion revelar">
+        <h2>Visítanos</h2>
+        <div class="dato"><Icono nombre="ubicacion" color="#E0561A" /><span>{negocio.direccion}</span></div>
+        <div class="dato"><Icono nombre="reloj" color="#0E7C76" /><span>{negocio.horario}</span></div>
+        <div class="dato"><Icono nombre="telefono" color="#2B2148" /><span>{negocio.telefonoVisible}</span></div>
+        <a class="btn btn-borde mapa" href={negocio.mapa} target="_blank" rel="noopener">Ver en Google Maps</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div style="flex:1 1 380px;min-width:0">
+        <h2>{cierre.titulo}</h2>
+        <p>{cierre.texto}</p>
+      </div>
+      <div class="redes">
+        <a class="red" href={negocio.redes.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icono nombre="facebook" tam={20} /></a>
+        <a class="red" href={negocio.redes.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icono nombre="instagram" tam={20} /></a>
+        <a class="red" href={negocio.redes.tiktok} target="_blank" rel="noopener" aria-label="TikTok"><Icono nombre="tiktok" tam={20} /></a>
+        <a class="btn btn-wa latir" href={wa} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+      <div class="legal">© {new Date().getFullYear()} {nombreCompleto} · {negocio.ciudad}, La Libertad · {negocio.aviso}</div>
+    </div>
+  </footer>
+
+  <script>
+    const boton = document.getElementById('boton-menu');
+    const menu = document.getElementById('menu');
+    boton?.addEventListener('click', () => {
+      const abierto = menu?.classList.toggle('abierto') ?? false;
+      boton.setAttribute('aria-expanded', String(abierto));
+      boton.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+    });
+    menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+      menu.classList.remove('abierto');
+      boton?.setAttribute('aria-expanded', 'false');
+    }));
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); observador.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.revelar').forEach((el) => observador.observe(el));
+  </script>
+</body>
+</html>

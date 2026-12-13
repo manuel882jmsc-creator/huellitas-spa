@@ -1,0 +1,150 @@
+/* ===== Paleta y base ===== */
+:root {
+  --crema: #FFF8EE;
+  --tinta: #2B2148;
+  --tinta-suave: #4A4266;
+  --naranja: #E0561A;
+  --naranja-claro: #FF7A3D;
+  --amarillo: #FFC93C;
+  --turquesa: #0E7C76;
+  --rosa: #E8508A;
+  --verde-wa: #25D366;
+  --radio: 24px;
+  --ancho: 1200px;
+  --titulos: 'Baloo 2', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--crema); color: var(--tinta); font-family: Nunito, system-ui, sans-serif; overflow-x: hidden; }
+a { color: var(--turquesa); }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { font-family: var(--titulos); font-weight: 800; line-height: 1.05; margin: 0; }
+.contenedor { max-width: var(--ancho); margin: 0 auto; padding-inline: clamp(20px, 4vw, 32px); }
+.seccion { padding-block: clamp(36px, 6vw, 72px); }
+.seccion h2 { font-size: clamp(32px, 4.5vw, 46px); margin-bottom: 8px; }
+.bajada { margin: 0 0 clamp(18px, 3vw, 28px); font-size: clamp(15px, 1.6vw, 18px); color: var(--tinta-suave); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Temas de color por tarjeta */
+.t-turquesa { --fondo: #D8F1EE; --fuerte: #0E7C76; --texto: #0A5C57; }
+.t-naranja  { --fondo: #FFE3D3; --fuerte: #E0561A; --texto: #A63A0C; }
+.t-amarillo { --fondo: #FFF0C2; --fuerte: #2B2148; --texto: #6B5200; }
+.t-rosa     { --fondo: #FCE0EB; --fuerte: #B8235E; --texto: #8E1A48; }
+
+/* ===== Botones ===== */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 24px; border-radius: 16px; font-weight: 800; font-size: 17px; text-decoration: none; border: 0; cursor: pointer; transition: transform .2s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn-wa { background: var(--verde-wa); color: #10301C; }
+.btn-wa:hover { color: #10301C; }
+.btn-borde { border: 2.5px solid var(--tinta); color: var(--tinta); background: transparent; }
+.btn-borde:hover { color: var(--tinta); }
+
+/* ===== Cabecera ===== */
+.cabecera { position: sticky; top: 0; z-index: 20; background: rgba(255, 248, 238, .92); backdrop-filter: blur(8px); }
+.cabecera .contenedor { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--tinta); font-family: var(--titulos); font-weight: 800; font-size: clamp(22px, 2.4vw, 28px); line-height: 1; }
+.logo span span { color: var(--turquesa); }
+.nav { display: flex; align-items: center; gap: 26px; font-weight: 800; }
+.nav a { color: var(--tinta); text-decoration: none; }
+.nav a:not(.btn):hover { color: var(--naranja); }
+.nav .btn { min-height: 46px; padding: 0 20px; font-size: 16px; }
+.boton-menu { display: none; width: 46px; height: 46px; border-radius: 14px; border: 0; background: var(--tinta); color: var(--crema); align-items: center; justify-content: center; cursor: pointer; }
+
+@media (max-width: 820px) {
+  .boton-menu { display: inline-flex; }
+  .nav { display: none; position: absolute; left: 16px; right: 16px; top: 100%; flex-direction: column; align-items: stretch; gap: 4px; padding: 12px; border-radius: 20px; background: var(--tinta); }
+  .nav.abierto { display: flex; }
+  .nav a:not(.btn) { color: var(--crema); padding: 12px 14px; border-radius: 12px; }
+  .nav a:not(.btn):hover { background: rgba(255,255,255,.08); color: var(--amarillo); }
+}
+
+/* ===== Portada ===== */
+.portada { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 32px; padding-block: clamp(16px, 4vw, 40px) clamp(40px, 6vw, 64px); }
+.portada-texto { flex: 1 1 420px; min-width: 0; position: relative; z-index: 1; }
+.chip { display: inline-block; padding: 7px 14px; border-radius: 999px; background: #D8F1EE; color: #0A5C57; font-weight: 800; font-size: 14px; }
+.portada h1 { font-size: clamp(40px, 6vw, 66px); margin: 16px 0 14px; letter-spacing: -.5px; }
+.portada h1 em { font-style: normal; color: var(--naranja); }
+.portada p { margin: 0 0 26px; font-size: clamp(16px, 1.8vw, 19px); line-height: 1.55; max-width: 480px; }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+.portada-arte { flex: 1 1 340px; min-width: 0; position: relative; height: clamp(280px, 38vw, 440px); display: flex; align-items: center; justify-content: center; }
+.mancha { position: absolute; width: clamp(240px, 32vw, 400px); aspect-ratio: 1; border-radius: 42% 58% 55% 45%; background: var(--amarillo); }
+.perrito { position: relative; width: clamp(220px, 26vw, 320px); height: auto; }
+.huella { position: absolute; }
+@media (max-width: 560px) { .acciones .btn { flex: 1 1 100%; } }
+
+/* ===== Cinta ===== */
+.cinta { background: var(--tinta); color: var(--crema); padding: 16px 0; overflow: hidden; transform: rotate(-1.5deg); margin: 0 -20px; }
+.cinta-pista { display: flex; gap: 34px; width: max-content; font-family: var(--titulos); font-weight: 700; font-size: clamp(20px, 2.4vw, 26px); white-space: nowrap; }
+.cinta-pista b { color: var(--amarillo); font-weight: 700; }
+
+/* ===== Tarjetas ===== */
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: clamp(14px, 2vw, 24px); }
+.tarjeta { border-radius: 28px; padding: clamp(20px, 2.4vw, 28px); background: var(--fondo); transition: transform .25s ease, box-shadow .25s ease; }
+.tarjeta:hover, .ventaja:hover { transform: translateY(-8px); box-shadow: 0 18px 30px rgba(43, 33, 72, .14); }
+.icono-caja { width: 58px; height: 58px; border-radius: 18px; background: var(--fuerte); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+.t-amarillo .icono-caja { color: var(--amarillo); }
+.tarjeta h3 { font-size: 27px; margin-bottom: 16px; }
+.lista { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.lista li { display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 14px; background: #fff; font-weight: 700; }
+.lista li strong { color: var(--texto); font-weight: 800; white-space: nowrap; }
+.categorias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.categorias li { padding: 14px; border-radius: 14px; background: #fff; font-weight: 800; }
+.categorias small { display: block; font-weight: 600; font-size: 14px; color: var(--tinta-suave); }
+.nota { margin: 14px 0 0; font-weight: 700; font-size: 15px; }
+
+.ventaja { padding: 24px; border-radius: 24px; background: #fff; box-shadow: 0 8px 0 var(--sombra, var(--amarillo)); transition: transform .25s ease, box-shadow .25s ease; }
+.ventaja.t-turquesa { --sombra: #0E7C76; } .ventaja.t-rosa { --sombra: #E8508A; } .ventaja.t-naranja { --sombra: #FFC93C; }
+.circulo { width: 54px; height: 54px; border-radius: 50%; background: var(--fondo); color: var(--fuerte); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+.ventaja h3 { font-family: Nunito, sans-serif; font-size: 20px; margin-bottom: 6px; }
+.ventaja p { margin: 0; line-height: 1.5; color: var(--tinta-suave); }
+
+/* ===== Galería ===== */
+.foto { aspect-ratio: 4 / 3; border-radius: 24px; background: var(--fondo); color: var(--texto); display: flex; align-items: center; justify-content: center; font-weight: 700; overflow: hidden; }
+.foto img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ===== Promo y ubicación ===== */
+.promo { position: relative; overflow: hidden; border-radius: 32px; background: var(--tinta); color: var(--crema); padding: clamp(26px, 3.5vw, 40px); }
+.promo .mancha { width: 220px; right: -60px; top: -60px; background: var(--naranja-claro); }
+.promo > div { position: relative; }
+.promo .chip { background: var(--amarillo); color: var(--tinta); }
+.promo h3 { font-size: clamp(28px, 3.4vw, 40px); margin: 14px 0 10px; max-width: 440px; }
+.promo p { margin: 0 0 22px; line-height: 1.5; color: #E7E2F5; max-width: 440px; }
+.promo .btn { background: var(--crema); color: var(--tinta); }
+.ubicacion { border-radius: 32px; background: #fff; padding: clamp(22px, 3vw, 32px); display: flex; flex-direction: column; gap: 14px; }
+.ubicacion h2 { font-size: clamp(30px, 3.4vw, 36px); }
+.dato { display: flex; gap: 12px; align-items: center; font-weight: 700; }
+.mapa { min-height: 54px; }
+
+/* ===== Pie ===== */
+.pie { background: var(--turquesa); color: #F2FBFA; border-radius: 40px 40px 0 0; margin-top: 16px; }
+.pie .contenedor { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding-block: 44px 32px; }
+.pie h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 8px; }
+.pie p { margin: 0; font-size: 17px; }
+.redes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.red { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.16); color: #fff; display: flex; align-items: center; justify-content: center; }
+.legal { flex: 1 1 100%; font-size: 14px; border-top: 1px solid rgba(255,255,255,.25); padding-top: 18px; }
+
+/* ===== Motion graphics ===== */
+@keyframes flotar { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-16px) rotate(8deg); } }
+@keyframes rebotar { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes menear { 0%,100% { transform: rotate(-14deg); } 50% { transform: rotate(18deg); } }
+@keyframes deslizar { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes latir { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.55); } 100% { box-shadow: 0 0 0 18px rgba(37,211,102,0); } }
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes subir { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+.flotar { animation: flotar 4s ease-in-out infinite; }
+.rebotar { animation: rebotar 2.4s ease-in-out infinite; }
+.cola { transform-origin: 150px 140px; animation: menear .5s ease-in-out infinite; }
+.cinta-pista { animation: deslizar 22s linear infinite; }
+.latir { animation: latir 1.6s ease-out infinite; }
+.mancha { animation: girar 22s linear infinite; }
+.entrada { animation: subir .8s ease-out both; }
+.revelar { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.revelar.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .revelar { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
