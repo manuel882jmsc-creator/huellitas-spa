@@ -3,6 +3,8 @@
 Sitio web de una veterinaria, spa y tienda de mascotas en Cartavio (La Libertad).
 **Negocio y datos ficticios: proyecto académico.**
 
+Sitio publicado: https://huellitas-spa.vercel.app
+
 Está hecho con [Astro](https://astro.build) como sitio estático y se publica en Vercel.
 
 ## Cómo editar los contenidos (sin programar)
